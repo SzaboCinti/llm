@@ -1,8 +1,0 @@
-README.md
-pyproject.toml
-src/szc_fancy_pack/__init__.py
-src/szc_fancy_pack/core.py
-src/szc_fancy_pack.egg-info/PKG-INFO
-src/szc_fancy_pack.egg-info/SOURCES.txt
-src/szc_fancy_pack.egg-info/dependency_links.txt
-src/szc_fancy_pack.egg-info/top_level.txt
