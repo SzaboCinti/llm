@@ -1,0 +1,76 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 13px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+  padding: 18px 18px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-header h4 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  color: #0A0A0A;
+}
+
+.card-desc p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.card-info .price {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card-actions button {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.card-actions .view {
+  background: #fff;
+  color: #0A0A0A;
+  border: 1px solid var(--card-border);
+}
+
+.card-actions .edit {
+  background: #fff;
+  color: #0A0A0A;
+  border: 1px solid var(--card-border);
+}
+
+.card-actions .delete {
+  background: var(--danger);
+  color: #fff;
+}

@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f3f3f5;
+  color: #0A0A0A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --card-bg: #fff;
+  --card-border: rgba(0,0,0,0.1);
+  --primary: #030213;
+  --danger: #D4183D;
+  --muted: #717182;
+  --accent: #F3F3F5;
+}
