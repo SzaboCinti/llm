@@ -1,7 +1,7 @@
 import React from 'react';
 import './ProductGrid.css';
 
-function ProductGrid({ products, onView, onEdit, onDelete }) {
+function ProductGrid({ products, onView, onEdit, onDelete, onAddToCart, loading }) {
   return (
     <div className="product-grid">
       {products.map(product => (
@@ -20,6 +20,8 @@ function ProductGrid({ products, onView, onEdit, onDelete }) {
             <button className="view" onClick={() => onView(product)}>View</button>
             <button className="edit" onClick={() => onEdit(product)}>Edit</button>
             <button className="delete" onClick={() => onDelete(product)}>Delete</button>
+            <button className="add-to-cart" onClick={() => onAddToCart(product)} disabled={product.stock <= 0 || loading}>+
+            </button>
           </div>
         </div>
       ))}

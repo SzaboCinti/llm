@@ -1,62 +1,69 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 import ProductGrid from './components/ProductGrid';
 import ProductDialogs from './components/ProductDialogs';
+import Cart from './components/Cart';
 
-const initialProducts = [
-  {
-    id: 1,
-    name: 'Moisturizing Face Cream',
-    description: 'Hydrating face cream with natural ingredients suitable for all skin types. Dermatologist tested and approved.',
-    stock: 75,
-    price: 24.99,
-  },
-  {
-    id: 2,
-    name: 'JavaScript: The Complete Guide',
-    description: 'Comprehensive guide to modern JavaScript programming with practical examples and projects. Updated for 2024.',
-    stock: 100,
-    price: 39.99,
-  },
-  {
-    id: 3,
-    name: 'Yoga Mat Premium',
-    description: 'Non-slip premium yoga mat with excellent grip and cushioning for all yoga practices. Eco-friendly materials.',
-    stock: 30,
-    price: 79.99,
-  },
-  {
-    id: 4,
-    name: 'Smart Coffee Maker',
-    description: 'WiFi-enabled coffee maker with programmable settings and smartphone app control. Brew perfect coffee every time.',
-    stock: 15,
-    price: 149.99,
-  },
-  {
-    id: 5,
-    name: 'Organic Cotton T-Shirt',
-    description: 'Comfortable and sustainable organic cotton t-shirt available in multiple colors. Made from 100% organic materials.',
-    stock: 50,
-    price: 29.99,
-  },
-  {
-    id: 6,
-    name: 'Wireless Headphones',
-    description: 'High-quality wireless headphones with noise cancellation and 30-hour battery life. Perfect for music lovers and professionals.',
-    stock: 25,
-    price: 199.99,
-  },
-];
+
+const API_URL = 'http://localhost:8000';
+
+
 
 function App() {
-  const [products, setProducts] = useState(initialProducts);
+  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [dialog, setDialog] = useState(null); // 'add' | 'edit' | 'delete' | 'details'
   const [selected, setSelected] = useState(null);
+  const [cartCount, setCartCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  // Fetch products from backend
+  useEffect(() => {
+    fetch(`${API_URL}/products/`)
+      .then(res => res.json())
+      .then(data => setProducts(data));
+  }, []);
+
+  // Fetch cart count from backend
+  const fetchCartCount = () => {
+    fetch(`${API_URL}/cart/count`)
+      .then(res => res.json())
+      .then(data => setCartCount(data.count));
+  };
+  useEffect(() => {
+    fetchCartCount();
+  }, []);
 
   const filteredProducts = products.filter(p =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
+
+  // Add to cart handler (calls backend)
+  const handleAddToCart = async (product) => {
+    if (product.stock <= 0) return;
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/cart/add`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: product.id, count: 1 })
+      });
+      if (!res.ok) {
+        alert('Could not add to cart: ' + (await res.text()));
+        setLoading(false);
+        return;
+      }
+      const data = await res.json();
+      setCartCount(data.count);
+      // Update product stock from backend
+      fetch(`${API_URL}/products/${product.id}`)
+        .then(r => r.json())
+        .then(updated => setProducts(ps => ps.map(p => p.id === product.id ? updated : p)));
+    } catch (e) {
+      alert('Error adding to cart');
+    }
+    setLoading(false);
+  };
 
   return (
     <div className="container">
@@ -78,6 +85,8 @@ function App() {
         onView={product => { setSelected(product); setDialog('details'); }}
         onEdit={product => { setSelected(product); setDialog('edit'); }}
         onDelete={product => { setSelected(product); setDialog('delete'); }}
+        onAddToCart={handleAddToCart}
+        loading={loading}
       />
       <ProductDialogs
         dialog={dialog}
@@ -87,6 +96,7 @@ function App() {
         products={products}
         setProducts={setProducts}
       />
+      <Cart cartCount={cartCount} onClick={() => {}} />
     </div>
   );
 }
